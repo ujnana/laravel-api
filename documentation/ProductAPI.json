@@ -1,0 +1,286 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Product API",
+    "version": "1.0.0",
+    "description": "API untuk manajemen produk"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:3000/api"
+    }
+  ],
+  "paths": {
+    "/products": {
+      "get": {
+        "summary": "Mendapatkan daftar produk",
+        "tags": ["Products"],
+        "responses": {
+          "200": {
+            "description": "List produk berhasil diambil",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Data Product",
+                  "data": [
+                    {
+                      "id": 1,
+                      "name": "Produk A",
+                      "price": 10000
+                    }
+                  ],
+                  "meta": {
+                    "total": 100,
+                    "per_page": 10,
+                    "current_page": 1,
+                    "last_page": 10,
+                    "from": 1,
+                    "to": 10,
+                    "path": "http://localhost/api/products"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Terjadi kesalahan server",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": false,
+                  "message": "Terjadi kesalahan",
+                  "data": null
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Produk tidak ditemukan",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": false,
+                  "message": "Produk tidak ditemukan",
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Membuat produk baru",
+        "tags": ["Products"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "example": "Produk A" },
+                  "price": { "type": "number", "format": "float", "example": 10000 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Produk berhasil ditambahkan",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Produk berhasil ditambahkan",
+                  "data": {
+                    "id": 2,
+                    "name": "Produk B",
+                    "price": 20000
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validasi gagal",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": false,
+                  "message": "The name field is required.",
+                  "data": null,
+                  "meta": null
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Produk tidak ditemukan",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": false,
+                  "message": "Produk tidak ditemukan",
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products/{id}": {
+      "get": {
+        "summary": "Mendapatkan detail produk",
+        "tags": ["Products"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detail produk berhasil diambil",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Data Produk",
+                  "data": {
+                    "id": 1,
+                    "name": "Produk A",
+                    "price": 10000
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Produk tidak ditemukan",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": false,
+                  "message": "Produk tidak ditemukan",
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Memperbarui produk",
+        "tags": ["Products"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "example": "Produk A" },
+                  "price": { "type": "number", "format": "float", "example": 10000 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Produk Berhasil di Update",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Produk Berhasil di Update",
+                  "data": {
+                    "id": 1,
+                    "name": "Produk A Updated",
+                    "price": 12000
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validasi gagal",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": false,
+                  "message": "The name field is required.",
+                  "data": null,
+                  "meta": null
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Produk tidak ditemukan",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": false,
+                  "message": "Produk tidak ditemukan",
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Menghapus produk",
+        "tags": ["Products"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Produk berhasil dihapus",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Produk berhasil dihapus",
+                  "data": null
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Produk tidak ditemukan",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": false,
+                  "message": "Produk tidak ditemukan",
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
